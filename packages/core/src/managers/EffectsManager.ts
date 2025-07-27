@@ -2,7 +2,7 @@ import { A, F, O, S } from "@auaust/primitive-kit";
 import type { Pont } from "@core/src/classes/Pont.js";
 import { Manager } from "@core/src/managers/Manager.js";
 
-export type EffectName = string;
+export type EffectName = string & {};
 
 export type Effect =
   | EffectName

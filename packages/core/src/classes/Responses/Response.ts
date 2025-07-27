@@ -8,9 +8,7 @@ import { Creatable } from "@core/src/concerns/Creatable.js";
 import { ExchangeMode } from "@core/src/enums/ExchangeType.js";
 import { isResponseType, ResponseType } from "@core/src/enums/ResponseType.js";
 
-export type ResponseInstance<T extends ResponseType = ResponseType> =
-  | ValidResponseInstance
-  | UnhandledResponse;
+export type ResponseInstance = ValidResponseInstance | UnhandledResponse;
 
 export type ValidResponseInstance = NavigationResponseInstance | DataResponse;
 
