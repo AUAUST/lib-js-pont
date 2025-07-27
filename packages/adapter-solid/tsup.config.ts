@@ -36,10 +36,6 @@ export default defineConfig((config) => {
   if (!watching && !CI) {
     const packageFields = generatePackageExports(parsedOptions);
 
-    console.log(
-      `package.json: \n\n${JSON.stringify(packageFields, null, 2)}\n\n`
-    );
-
     // will update ./package.json with the correct export fields
     writePackageJson(packageFields);
   }
