@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "packageManager": "pnpm@10.9.0",
   "devDependencies": {
     "body-parser": "^2.2.0",

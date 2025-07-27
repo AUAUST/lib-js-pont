@@ -1,11 +1,10 @@
-const path = require("path");
-const express = require("express");
-const bodyParser = require("body-parser");
-const multer = require("multer");
-const { S, s } = require("@auaust/primitive-kit");
+import { s } from "@auaust/primitive-kit";
+import bodyparser from "body-parser";
+import express from "express";
 
-const pont = require("./pont.js");
-const { resolveAdapter } = require("../helpers.js");
+import { resolveAdapter } from "../helpers.js";
+import { renderVisit } from "./pont.js";
+
 const { name, port, testAppDistDirectory } = resolveAdapter(
   process.env.PACKAGE
 );
@@ -13,11 +12,11 @@ const { name, port, testAppDistDirectory } = resolveAdapter(
 const app = express();
 
 app.use(express.static(testAppDistDirectory, { index: false }));
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json({ extended: true }));
+app.use(bodyparser.urlencoded({ extended: true }));
+app.use(bodyparser.json({ extended: true }));
 
 app.get("/", (req, res) =>
-  pont.renderVisit(req, res, {
+  renderVisit(req, res, {
     page: "Home",
     title: s(name).capitalize().append(" test app").toString(),
     propsGroups: {
@@ -27,7 +26,7 @@ app.get("/", (req, res) =>
 );
 
 app.get("/about", (req, res) =>
-  pont.renderVisit(req, res, {
+  renderVisit(req, res, {
     page: "About",
     title: "About us!",
     propsGroups: {

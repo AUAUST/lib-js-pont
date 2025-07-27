@@ -1,11 +1,11 @@
-const { S } = require("@auaust/primitive-kit");
-const { existsSync } = require("fs");
-const { resolve } = require("path");
+import { S } from "@auaust/primitive-kit";
+import { existsSync } from "fs";
+import { resolve } from "path";
 
-function resolveAdapter(name) {
+export function resolveAdapter(name) {
   name = S.lower(name).trim();
 
-  const directory = resolve(__dirname, `../packages/adapter-${name}`);
+  const directory = resolve(import.meta.dirname, `../packages/adapter-${name}`);
 
   if (!name || !existsSync(directory)) {
     throw new Error(
@@ -41,7 +41,3 @@ function resolveAdapter(name) {
     port: 13717,
   };
 }
-
-module.exports = {
-  resolveAdapter,
-};
