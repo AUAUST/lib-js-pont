@@ -26,9 +26,7 @@ export function getBaseUrl(url: string | undefined): string | undefined {
   }
 
   try {
-    if (S.isStrict(url)) {
-      return new URL(url, window.location.origin).origin;
-    }
+    return new URL(url ?? window.location.href, window.location.origin).origin;
   } catch (e) {
     // ...
   }
